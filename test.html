@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار توليد الشريحة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #cardPreview {
+            margin-top: 20px;
+            text-align: center;
+        }
+        #cardCanvas {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اختبار توليد الشريحة الإلكترونية</h1>
+        
+        <form id="testForm">
+            <div class="form-group">
+                <label>الاسم:</label>
+                <input type="text" id="name" value="أحمد محمد" required>
+            </div>
+            
+            <div class="form-group">
+                <label>الدولة:</label>
+                <select id="country" required>
+                    <option value="iraq">🇮🇶 العراق</option>
+                    <option value="egypt">🇪🇬 مصر</option>
+                    <option value="saudi">🇸🇦 السعودية</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>المدة:</label>
+                <select id="duration" required>
+                    <option value="10">10 أيام</option>
+                    <option value="20">20 يوم</option>
+                    <option value="30">30 يوم</option>
+                </select>
+            </div>
+            
+            <button type="submit">توليد الشريحة</button>
+        </form>
+        
+        <div id="cardPreview">
+            <canvas id="cardCanvas" width="600" height="380"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script>
+        const countryNames = {
+            'iraq': 'العراق',
+            'egypt': 'مصر',
+            'saudi': 'السعودية'
+        };
+
+        const countryFlags = {
+            'iraq': '🇮🇶',
+            'egypt': '🇪🇬',
+            'saudi': '🇸🇦'
+        };
+
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const country = document.getElementById('country').value;
+            const duration = parseInt(document.getElementById('duration').value);
+            
+            await generateCard(name, country, duration);
+        });
+
+        async function generateCard(name, country, duration) {
+            const canvas = document.getElementById('cardCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw content
+            ctx.fillStyle = 'white';
+            ctx.textAlign = 'right';
+            ctx.font = 'bold 24px Arial';
+            ctx.fillText('أسطورة الشرائح الإلكترونية', canvas.width - 30, 50);
+            
+            ctx.font = '20px Arial';
+            ctx.fillText(name, canvas.width - 30, 100);
+            
+            ctx.fillText(`${countryFlags[country]} ${countryNames[country]}`, canvas.width - 30, 130);
+            
+            const issueDate = new Date().toLocaleDateString('ar');
+            const expiryDate = new Date(Date.now() + duration * 24 * 60 * 60 * 1000).toLocaleDateString('ar');
+            
+            ctx.font = '16px Arial';
+            ctx.fillText(`تاريخ الإصدار: ${issueDate}`, canvas.width - 30, 180);
+            ctx.fillText(`تاريخ الانتهاء: ${expiryDate}`, canvas.width - 30, 210);
+            ctx.fillText(`المدة: ${duration} يوم`, canvas.width - 30, 240);
+            
+            // Generate QR code
+            const qrData = {
+                name: name,
+                country: countryNames[country],
+                duration: duration,
+                issueDate: issueDate,
+                expiryDate: expiryDate
+            };
+            
+            const qrCanvas = document.createElement('canvas');
+            await QRCode.toCanvas(qrCanvas, JSON.stringify(qrData), {
+                width: 100,
+                margin: 1
+            });
+            
+            // Draw QR code
+            ctx.fillStyle = 'white';
+            ctx.fillRect(30, canvas.height - 130, 110, 110);
+            ctx.drawImage(qrCanvas, 35, canvas.height - 125, 100, 100);
+            
+            // Developer info
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('المطور: مرتضى', 30, canvas.height - 30);
+            ctx.fillText('للتواصل: @hd34', 30, canvas.height - 10);
+            
+            alert('تم توليد الشريحة بنجاح!');
+        }
+    </script>
+</body>
+</html>
+

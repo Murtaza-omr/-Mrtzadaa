@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسطورة الشرائح الإلكترونية</title>
+    <link rel="stylesheet" href="style-improved.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📱</span>
+                    <span>أسطورة الشرائح الإلكترونية</span>
+                </div>
+                <div class="contact-info">
+                    <span>للتواصل:</span>
+                    <a href="https://instagram.com/hd34" class="contact-link" target="_blank">@hd34</a>
+                </div>
+            </div>
+        </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">احصل على شريحتك الإلكترونية الآن</h2>
+                <p class="hero-subtitle">شرائح إلكترونية محدودة المدة مع باركود QR للدول العربية والأجنبية</p>
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-qrcode"></i>
+                        <span>باركود QR</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>صالحة 10-30 يوم</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-globe"></i>
+                        <span>دول متعددة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Form Section -->
+                <div class="form-section">
+                    <div class="form-container">
+                        <h3 class="form-title">
+                            <i class="fas fa-edit"></i>
+                            بيانات الشريحة
+                        </h3>
+                        <form id="cardForm" class="card-form">
+                            <div class="form-group">
+                                <label for="userName">
+                                    <i class="fas fa-user"></i>
+                                    اسم المستخدم
+                                </label>
+                                <input type="text" id="userName" name="userName" required placeholder="أدخل اسمك الكامل">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country">
+                                    <i class="fas fa-flag"></i>
+                                    اختر الدولة
+                                </label>
+                                <select id="country" name="country" required>
+                                    <option value="">اختر الدولة</option>
+                                    <optgroup label="الدول العربية">
+                                        <option value="iraq">🇮🇶 العراق</option>
+                                        <option value="egypt">🇪🇬 مصر</option>
+                                        <option value="syria">🇸🇾 سوريا</option>
+                                        <option value="yemen">🇾🇪 اليمن</option>
+                                        <option value="saudi">🇸🇦 السعودية</option>
+                                        <option value="uae">🇦🇪 الإمارات</option>
+                                        <option value="jordan">🇯🇴 الأردن</option>
+                                        <option value="lebanon">🇱🇧 لبنان</option>
+                                        <option value="kuwait">🇰🇼 الكويت</option>
+                                        <option value="qatar">🇶🇦 قطر</option>
+                                        <option value="bahrain">🇧🇭 البحرين</option>
+                                        <option value="oman">🇴🇲 عمان</option>
+                                        <option value="morocco">🇲🇦 المغرب</option>
+                                        <option value="algeria">🇩🇿 الجزائر</option>
+                                        <option value="tunisia">🇹🇳 تونس</option>
+                                        <option value="libya">🇱🇾 ليبيا</option>
+                                        <option value="sudan">🇸🇩 السودان</option>
+                                    </optgroup>
+                                    <optgroup label="الدول الأجنبية">
+                                        <option value="usa">🇺🇸 أمريكا</option>
+                                        <option value="turkey">🇹🇷 تركيا</option>
+                                        <option value="malaysia">🇲🇾 ماليزيا</option>
+                                        <option value="france">🇫🇷 فرنسا</option>
+                                        <option value="switzerland">🇨🇭 سويسرا</option>
+                                        <option value="australia">🇦🇺 أستراليا</option>
+                                        <option value="germany">🇩🇪 ألمانيا</option>
+                                        <option value="italy">🇮🇹 إيطاليا</option>
+                                        <option value="spain">🇪🇸 إسبانيا</option>
+                                        <option value="canada">🇨🇦 كندا</option>
+                                        <option value="japan">🇯🇵 اليابان</option>
+                                        <option value="korea">🇰🇷 كوريا الجنوبية</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="duration">
+                                    <i class="fas fa-clock"></i>
+                                    مدة الصلاحية
+                                </label>
+                                <select id="duration" name="duration" required>
+                                    <option value="">اختر المدة</option>
+                                    <option value="10">10 أيام</option>
+                                    <option value="15">15 يوم</option>
+                                    <option value="20">20 يوم</option>
+                                    <option value="25">25 يوم</option>
+                                    <option value="30">30 يوم</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i>
+                                    رقم الهاتف (اختياري)
+                                </label>
+                                <input type="tel" id="phone" name="phone" placeholder="مثال: +964 770 123 4567">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    البريد الإلكتروني (اختياري)
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="example@email.com">
+                            </div>
+
+                            <button type="submit" class="generate-btn">
+                                <i class="fas fa-magic"></i>
+                                توليد الشريحة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Card Preview Section -->
+                <div class="preview-section">
+                    <div class="preview-container">
+                        <h3 class="preview-title">
+                            <i class="fas fa-eye"></i>
+                            معاينة الشريحة
+                        </h3>
+                        <div id="cardPreview" class="card-preview">
+                            <div class="placeholder-card">
+                                <i class="fas fa-sim-card"></i>
+                                <p>املأ النموذج لمعاينة الشريحة</p>
+                            </div>
+                        </div>
+                        <div class="download-section" id="downloadSection" style="display: none;">
+                            <button id="downloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i>
+                                تحميل الشريحة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4>أسطورة الشرائح الإلكترونية</h4>
+                    <p>منصة متخصصة في توليد الشرائح الإلكترونية المحدودة المدة</p>
+                </div>
+                <div class="footer-contact">
+                    <p><strong>المطور:</strong> مرتضى</p>
+                    <p><strong>للتواصل:</strong> 
+                        <a href="https://instagram.com/hd34" target="_blank">@hd34</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 أسطورة الشرائح الإلكترونية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Canvas for card generation -->
+    <canvas id="cardCanvas" style="display: none;"></canvas>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="script-improved.js"></script>
+    <script src="enhanced-card-generator.js"></script>
+    <script src="advanced-animations.js"></script>
+</body>
+</html>
+

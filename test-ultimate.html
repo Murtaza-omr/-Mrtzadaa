@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 أسطورة الشرائح الإلكترونية - اختبار 🌟</title>
+    <link rel="stylesheet" href="ultimate-design.css">
+</head>
+<body>
+    <div class="ultimate-container">
+        <header class="ultimate-header">
+            <h1 class="ultimate-title">🌟 أسطورة الشرائح الإلكترونية 🌟</h1>
+            <p class="ultimate-subtitle">أعظم منصة في العالم لتوليد الشرائح الإلكترونية مع باركود QR والتصميم الأكثر تطوراً</p>
+            <div class="ultimate-contact">
+                <a href="https://instagram.com/hd34" target="_blank" class="ultimate-instagram">@hd34</a>
+                <span class="ultimate-developer">للتواصل مع المطور: مرتضى</span>
+            </div>
+        </header>
+
+        <main class="ultimate-main">
+            <section class="ultimate-form-section">
+                <h2 class="ultimate-section-title">⭐ توليد الشريحة الإلكترونية ⭐</h2>
+                
+                <form id="ultimateCardForm" class="ultimate-form">
+                    <div class="ultimate-form-grid">
+                        <div class="ultimate-form-group">
+                            <label for="userName" class="ultimate-form-label">👤 اسم المستخدم</label>
+                            <input type="text" id="userName" name="userName" class="ultimate-form-input" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+
+                        <div class="ultimate-form-group">
+                            <label for="country" class="ultimate-form-label">🌍 اختر الدولة</label>
+                            <select id="country" name="country" class="ultimate-form-select" required>
+                                <option value="">اختر الدولة</option>
+                                <option value="iraq">🇮🇶 العراق</option>
+                                <option value="egypt">🇪🇬 مصر</option>
+                                <option value="syria">🇸🇾 سوريا</option>
+                                <option value="yemen">🇾🇪 اليمن</option>
+                                <option value="saudi">🇸🇦 السعودية</option>
+                                <option value="uae">🇦🇪 الإمارات</option>
+                                <option value="jordan">🇯🇴 الأردن</option>
+                                <option value="usa">🇺🇸 أمريكا</option>
+                                <option value="turkey">🇹🇷 تركيا</option>
+                            </select>
+                        </div>
+
+                        <div class="ultimate-form-group">
+                            <label for="duration" class="ultimate-form-label">⏰ مدة الصلاحية</label>
+                            <select id="duration" name="duration" class="ultimate-form-select" required>
+                                <option value="">اختر المدة</option>
+                                <option value="10">10 أيام</option>
+                                <option value="15">15 يوم</option>
+                                <option value="20">20 يوم</option>
+                                <option value="25">25 يوم</option>
+                                <option value="30">30 يوم</option>
+                            </select>
+                        </div>
+
+                        <div class="ultimate-form-group">
+                            <label for="phone" class="ultimate-form-label">📞 رقم الهاتف (اختياري)</label>
+                            <input type="tel" id="phone" name="phone" class="ultimate-form-input" placeholder="مثال: +964 770 123 4567">
+                        </div>
+
+                        <div class="ultimate-form-group">
+                            <label for="email" class="ultimate-form-label">📧 البريد الإلكتروني (اختياري)</label>
+                            <input type="email" id="email" name="email" class="ultimate-form-input" placeholder="example@email.com">
+                        </div>
+
+                        <div class="ultimate-form-group">
+                            <label for="smDpAddress" class="ultimate-form-label">🌐 عنوان SM-DP+ (اختياري)</label>
+                            <input type="text" id="smDpAddress" name="smDpAddress" class="ultimate-form-input" placeholder="sm-dp-plus.example.com">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="ultimateGenerateBtn" class="ultimate-generate-btn">
+                        ✨ توليد الشريحة الأسطورية ✨
+                    </button>
+                </form>
+            </section>
+
+            <section class="ultimate-preview-section">
+                <h2 class="ultimate-section-title">👁️ معاينة الشريحة</h2>
+                <div id="ultimateCardPreview" class="ultimate-card-preview">
+                    <div class="ultimate-preview-placeholder">
+                        <div class="ultimate-placeholder-icon">📱</div>
+                        <p>ستظهر الشريحة المولدة هنا</p>
+                    </div>
+                </div>
+                <button id="ultimateDownloadBtn" class="ultimate-download-btn" style="display: none;">
+                    📥 تحميل الشريحة
+                </button>
+            </section>
+        </main>
+
+        <footer class="ultimate-footer">
+            <div class="ultimate-footer-content">
+                <div class="ultimate-footer-logo">📱 أسطورة الشرائح الإلكترونية</div>
+                <div class="ultimate-footer-info">
+                    <p>تم التطوير بواسطة: <strong>مرتضى</strong></p>
+                    <p>للتواصل: <a href="https://instagram.com/hd34" target="_blank">@hd34</a></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Hidden Canvas for Card Generation -->
+    <canvas id="ultimateCardCanvas" style="display: none;"></canvas>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        // Simple test for QRCode library
+        console.log('QRCode library loaded:', typeof QRCode !== 'undefined');
+        
+        // Simple card generation test
+        document.getElementById('ultimateGenerateBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            const userName = document.getElementById('userName').value;
+            const country = document.getElementById('country').value;
+            const duration = document.getElementById('duration').value;
+            
+            if (!userName || !country || !duration) {
+                alert('يرجى ملء الحقول المطلوبة');
+                return;
+            }
+            
+            try {
+                // Generate simple card
+                const canvas = document.getElementById('ultimateCardCanvas');
+                const ctx = canvas.getContext('2d');
+                
+                // Set canvas size
+                canvas.width = 800;
+                canvas.height = 500;
+                
+                // Draw background
+                const gradient = ctx.createLinearGradient(0, 0, 800, 500);
+                gradient.addColorStop(0, '#1a1a3a');
+                gradient.addColorStop(1, '#4a4a8a');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 800, 500);
+                
+                // Draw title
+                ctx.fillStyle = '#FFD700';
+                ctx.font = 'bold 32px Arial, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText('أسطورة الشرائح الإلكترونية', 750, 80);
+                
+                // Draw user info
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 24px Arial, sans-serif';
+                ctx.fillText(userName, 750, 150);
+                
+                ctx.font = '20px Arial, sans-serif';
+                ctx.fillText(`الدولة: ${country}`, 750, 190);
+                ctx.fillText(`المدة: ${duration} يوم`, 750, 230);
+                
+                // Generate QR Code
+                if (typeof QRCode !== 'undefined') {
+                    const qrData = JSON.stringify({
+                        user: userName,
+                        country: country,
+                        duration: duration,
+                        timestamp: new Date().toISOString()
+                    });
+                    
+                    const qrCanvas = document.createElement('canvas');
+                    await QRCode.toCanvas(qrCanvas, qrData, {
+                        width: 150,
+                        margin: 2
+                    });
+                    
+                    ctx.drawImage(qrCanvas, 50, 300, 150, 150);
+                    
+                    // QR label
+                    ctx.fillStyle = 'white';
+                    ctx.font = '16px Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('QR Code', 125, 470);
+                } else {
+                    // Fallback QR pattern
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(50, 300, 150, 150);
+                    ctx.fillStyle = 'black';
+                    ctx.font = '16px Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('QR Code', 125, 380);
+                }
+                
+                // Display result
+                const preview = document.getElementById('ultimateCardPreview');
+                preview.innerHTML = '';
+                
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL();
+                img.style.maxWidth = '100%';
+                img.style.borderRadius = '20px';
+                img.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.3)';
+                
+                preview.appendChild(img);
+                
+                // Show download button
+                document.getElementById('ultimateDownloadBtn').style.display = 'block';
+                document.getElementById('ultimateDownloadBtn').onclick = function() {
+                    const link = document.createElement('a');
+                    link.download = `esim-card-${userName}-${Date.now()}.png`;
+                    link.href = canvas.toDataURL();
+                    link.click();
+                };
+                
+                alert('✅ تم توليد الشريحة بنجاح!');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ حدث خطأ في توليد الشريحة: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
+
